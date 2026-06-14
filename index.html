@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sai Sindhu Chunduri | Software Engineer</title>
+    <!-- Premium SVG Favicon (Matches cursor star & fixes 404 Error) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23CFA9E6'%3E%3Cpath d='M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z'/%3E%3C/svg%3E">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    screens: {
+                        'xs': '375px',
+                        '3xl': '1600px',
+                    },
+                    colors: {
+                        black: '#000000',
+                        white: '#ffffff',
+                        lavender: {
+                            DEFAULT: '#CFA9E6',
+                            light: '#E8DAF0',
+                            dark: '#AE7BCA',
+                            muted: 'rgba(207, 169, 230, 0.15)',
+                            glow: 'rgba(207, 169, 230, 0.4)'
+                        },
+                        neutral: {
+                            950: '#030303',
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1c1c1c',
+                            400: '#a3a3a3',
+                            300: '#d4d4d4',
+                            200: '#e5e5e5'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Syne', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        cursive: ['"Caveat"', 'cursive'] 
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Premium custom cursor visibility handler */
+        @media (pointer: fine) {
+            * { cursor: none !important; }
+        }
+        @media (pointer: coarse) {
+            #cursor-star, #cursor-glow { display: none !important; }
+        }
+        
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background: #000;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        img, canvas, video, svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Luxury Noise Overlay */
+        #noise-overlay-container {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 10;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            will-change: transform; 
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb {
+            background: #1c1c1c;
+            border-radius: 3px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #CFA9E6; }
+
+        ::selection {
+            background-color: #CFA9E6;
+            color: #000000;
+        }
+
+        /* GPU Accelerated Revealing */
+        .reveal-element {
+            will-change: transform, opacity;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translate3d(0, 40px, 0);
+            opacity: 0;
+        }
+        .reveal-element.is-revealed {
+            transform: translate3d(0, 0, 0);
+            opacity: 1;
+        }
+
+        /* Navigation indicator */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 1px;
+            bottom: -4px; left: 0;
+            background-color: #CFA9E6;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: width;
+        }
+        .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+        /* Structural lines */
+        .editorial-line {
+            background-color: rgba(207, 169, 230, 0.06);
+            pointer-events: none;
+            position: fixed;
+            z-index: 5;
+        }
+
+        /* Custom Star Cursor Elements */
+        #cursor-star, #cursor-glow {
+            position: fixed;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            will-change: transform, width, height, opacity;
+            transform: translate(-50%, -50%);
+        }
+        #cursor-star {
+            color: #CFA9E6;
+            transition: transform 0.1s linear, width 0.3s ease, height 0.3s ease;
+        }
+        #cursor-glow {
+            width: 40px; height: 40px;
+            background: radial-gradient(circle, rgba(207,169,230,0.15) 0%, rgba(207,169,230,0) 70%);
+            border: 1px solid rgba(207, 169, 230, 0.3);
+            border-radius: 50%;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), height 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, border-color 0.4s ease;
+        }
+
+        /* Audio Equalizer */
+        @keyframes eq-play {
+            0% { height: 2px; }
+            50% { height: 14px; }
+            100% { height: 2px; }
+        }
+        .eq-bar { transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1); will-change: height; }
+        .eq-bar.active { animation: eq-play 1.2s infinite ease-in-out; }
+        .eq-bar.active:nth-child(1) { animation-duration: 0.8s; }
+        .eq-bar.active:nth-child(2) { animation-duration: 1.1s; animation-delay: 0.2s; }
+        .eq-bar.active:nth-child(3) { animation-duration: 0.9s; animation-delay: 0.4s; }
+        .eq-bar.active:nth-child(4) { animation-duration: 1.3s; animation-delay: 0.1s; }
+        .eq-bar.active:nth-child(5) { animation-duration: 0.7s; animation-delay: 0.3s; }
+
+        /* Hover Interactions */
+        .hover-grow {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
+            will-change: transform;
+        }
+        .hover-grow:hover { transform: scale(1.02); }
+
+        /* 3D Transform Utilities */
+        .perspective-container { perspective: 2000px; }
+        .transform-style-3d { transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        /* Mobile fixes for text clipping and layout */
+        .hero-title-text {
+            font-size: clamp(2rem, 12vw, 7rem); /* Reduced mobile max clamp */
+            line-height: 1.05;
+            padding-bottom: 0.2em; /* Prevents clipping of descenders */
+            word-wrap: break-word; /* Ensure long words break safely */
+        }
+        
+        /* Hero overflow adjustment */
+        .hero-overflow-wrap {
+            overflow: hidden;
+            padding-bottom: 10px;
+            margin-bottom: -10px;
+            width: 100%; /* Ensure container respects parent bounds */
+        }
+        
+        /* Hero overflow adjustment */
+        .hero-overflow-wrap {
+            overflow: hidden;
+            padding-bottom: 10px;
+            margin-bottom: -10px;
+        }
+
+        /* Fluid container sizing */
+        .content-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 767px) {
+            .hero-overflow-wrap {
+                overflow: visible !important; /* Allow normal wrapping without clipping */
+            }
+            .hero-title-text {
+                font-size: clamp(1.5rem, 8vw, 2.75rem) !important;
+                line-height: 1.2;
+                white-space: normal !important;
+                word-wrap: break-word !important;
+                word-break: break-word !important;
+            }
+            h2 {
+                font-size: clamp(1.35rem, 7vw, 2rem) !important;
+                line-height: 1.25 !important;
+                white-space: normal !important;
+                word-break: break-word !important;
+                overflow-wrap: break-word !important;
+                hyphens: auto;
+            }
+            .reveal-element {
+                transform: none !important;
+                opacity: 1 !important;
+            }
+            section {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+            .project-card { padding: 1.5rem; }
+            #postcard-inner {
+                aspect-ratio: auto !important;
+                min-height: 480px !important;
+            }
+            .content-container { padding-left: 1rem; padding-right: 1rem; }
+        }
+    </style>
+</head>
+<body class="bg-black select-none" oncontextmenu="return false;">
+
+    <!-- Fluid Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <canvas id="fluid-canvas" class="absolute inset-0 w-full h-full will-change-transform"></canvas>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.75)_100%)]"></div>
+        <div id="noise-overlay-container" class="absolute inset-0"></div>
+    </div>
+
+    <!-- Layout Grids -->
+    <div class="editorial-line w-[1px] h-full left-[4vw] xl:left-[6vw] top-0 hidden lg:block"></div>
+    <div class="editorial-line w-[1px] h-full right-[4vw] xl:right-[6vw] top-0 hidden lg:block"></div>
+    <div class="editorial-line w-full h-[1px] top-[100px] left-0 hidden lg:block"></div>
+
+    <!-- Star Custom Cursor -->
+    <div id="cursor-star">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 md:w-5 md:h-5">
+            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+        </svg>
+    </div>
+    <div id="cursor-glow"></div>
+
+    <!-- Alert -->
+    <div id="custom-alert" class="fixed top-8 left-1/2 -translate-x-1/2 w-[90%] max-w-sm text-center md:w-auto z-[100] px-6 py-3 border border-lavender bg-black/95 backdrop-blur-md text-lavender tracking-widest text-[10px] sm:text-xs uppercase hidden transition-all duration-700 ease-out opacity-0 transform translate-y-[-20px]">
+        Link Copied to Clipboard
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out py-2 md:py-5" id="navbar">
+        <div class="content-container flex justify-between items-center px-5 sm:px-8 lg:px-[6vw]">
+            <a href="#home" class="font-heading text-lg sm:text-2xl tracking-[0.2em] font-extrabold magnetic-target hover-grow text-white hover:text-lavender transition-colors duration-500 shrink-0 z-50">
+                SSC
+            </a>
+
+            <nav class="hidden md:flex space-x-6 lg:space-x-10 tracking-[0.3em] text-[10px] lg:text-xs font-medium uppercase text-neutral-400 items-center">
+                <a href="#home" class="nav-link relative py-1 hover:text-lavender transition-colors duration-500">Home</a>
+                <a href="#about" class="nav-link relative py-1 hover:text-lavender transition-colors duration-500">About</a>
+                <a href="#experience" class="nav-link relative py-1 hover:text-lavender transition-colors duration-500">Experience</a>
+                <a href="#skills" class="nav-link relative py-1 hover:text-lavender transition-colors duration-500">Skills</a>
+                <a href="#credentials" class="nav-link relative py-1 hover:text-lavender transition-colors duration-500">Credentials</a>
+                <a href="#contact" class="nav-link relative py-1 hover:text-lavender transition-colors duration-500">Contact</a>
+            </nav>
+
+            <div class="hidden lg:block text-[9px] tracking-[0.4em] uppercase text-neutral-400 font-semibold shrink-0">
+                BASED IN INDIA
+            </div>
+
+            <button id="mobile-menu-trigger" class="md:hidden flex flex-col justify-center gap-1.5 h-8 w-8 z-[60] group relative cursor-pointer">
+                <span class="w-5 h-[1.5px] bg-white group-hover:bg-lavender transition-all duration-500 block ml-auto origin-center" id="mob-line-1"></span>
+                <span class="w-3 h-[1.5px] bg-white group-hover:bg-lavender transition-all duration-500 block ml-auto origin-center" id="mob-line-2"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-neutral-950/98 backdrop-blur-2xl z-40 flex flex-col justify-center pointer-events-none opacity-0 transition-opacity duration-[600ms] ease-out overflow-y-auto px-8 will-change-opacity">
+        <nav class="flex flex-col space-y-8 w-full max-w-sm mx-auto relative pt-6">
+            <div class="absolute left-2 top-6 bottom-2 w-[1px] bg-neutral-800 origin-top scale-y-0 transition-transform duration-700 ease-in-out" id="mobile-menu-line"></div>
+            
+            <a href="#home" class="mobile-nav-link group flex items-center gap-6 text-neutral-400 hover:text-white transition-all duration-500 py-1 pl-6 opacity-0 translate-y-8 will-change-transform">
+                <span class="text-[10px] font-mono text-lavender-dark group-hover:text-lavender transition-colors">01</span>
+                <span class="text-3xl tracking-[0.2em] font-heading font-light uppercase">Home</span>
+            </a>
+            <a href="#about" class="mobile-nav-link group flex items-center gap-6 text-neutral-400 hover:text-white transition-all duration-500 py-1 pl-6 opacity-0 translate-y-8 will-change-transform">
+                <span class="text-[10px] font-mono text-lavender-dark group-hover:text-lavender transition-colors">02</span>
+                <span class="text-3xl tracking-[0.2em] font-heading font-light uppercase">About</span>
+            </a>
+            <a href="#experience" class="mobile-nav-link group flex items-center gap-6 text-neutral-400 hover:text-white transition-all duration-500 py-1 pl-6 opacity-0 translate-y-8 will-change-transform">
+                <span class="text-[10px] font-mono text-lavender-dark group-hover:text-lavender transition-colors">03</span>
+                <span class="text-3xl tracking-[0.2em] font-heading font-light uppercase">Experience</span>
+            </a>
+            <a href="#skills" class="mobile-nav-link group flex items-center gap-6 text-neutral-400 hover:text-white transition-all duration-500 py-1 pl-6 opacity-0 translate-y-8 will-change-transform">
+                <span class="text-[10px] font-mono text-lavender-dark group-hover:text-lavender transition-colors">04</span>
+                <span class="text-3xl tracking-[0.2em] font-heading font-light uppercase">Skills</span>
+            </a>
+            <a href="#credentials" class="mobile-nav-link group flex items-center gap-6 text-neutral-400 hover:text-white transition-all duration-500 py-1 pl-6 opacity-0 translate-y-8 will-change-transform">
+                <span class="text-[10px] font-mono text-lavender-dark group-hover:text-lavender transition-colors">05</span>
+                <span class="text-3xl tracking-[0.2em] font-heading font-light uppercase">Credentials</span>
+            </a>
+            <a href="#contact" class="mobile-nav-link group flex items-center gap-6 text-neutral-400 hover:text-white transition-all duration-500 py-1 pl-6 opacity-0 translate-y-8 will-change-transform">
+                <span class="text-[10px] font-mono text-lavender-dark group-hover:text-lavender transition-colors">06</span>
+                <span class="text-3xl tracking-[0.2em] font-heading font-light uppercase">Contact</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-20 w-full overflow-hidden">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[100svh] flex flex-col justify-center pt-24 pb-12 content-container px-5 sm:px-8 lg:px-[6vw]">
+            <div class="flex-grow flex flex-col justify-center">
+                <div class="w-full">
+                    <p class="text-[10px] md:text-xs uppercase tracking-[0.4em] text-lavender hero-overflow-wrap">
+                        <span class="inline-block opacity-0 translate-y-full hero-reveal">Software Engineering Portfolio</span>
+                    </p>
+                    
+                    <h1 class="font-heading font-extrabold tracking-tight text-white w-full uppercase flex flex-col items-start mt-2">
+                        <div class="hero-overflow-wrap w-full">
+                            <span class="inline-block opacity-0 translate-y-full hero-reveal hero-title-text">SAI SINDHU</span>
+                        </div>
+                        <div class="hero-overflow-wrap w-full">
+                            <span class="inline-block opacity-0 translate-y-full hero-reveal text-neutral-200 hero-title-text">CHUNDURI</span>
+                        </div>
+                    </h1>
+                    <div class="hero-overflow-wrap w-full mt-6">
+                        <span class="opacity-0 translate-y-full hero-reveal text-[10px] sm:text-xs tracking-[0.25em] uppercase font-body font-light text-lavender-dark inline-block leading-relaxed max-w-lg">Architecting robust microservices & enterprise platforms.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6 pt-8 border-t border-neutral-900 mt-12 w-full">
+                <div class="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2 text-[9px] md:text-[10px] tracking-[0.25em] md:tracking-[0.3em] uppercase text-neutral-400 font-semibold w-full xl:w-auto">
+                    <div>SOFTWARE ENGINEER</div>
+                    <div class="hidden xs:block text-lavender-dark">•</div>
+                    <div>MICROSERVICES</div>
+                    <div class="hidden xs:block text-lavender-dark">•</div>
+                    <div>ENTERPRISE SYSTEMS</div>
+                </div>
+                
+                <a href="#about" class="group flex items-center gap-4 text-[10px] md:text-xs uppercase tracking-[0.3em] font-bold text-white hover:text-lavender hover-grow magnetic-target w-full xs:w-auto py-2">
+                    <span class="w-10 h-10 shrink-0 flex items-center justify-center border border-white group-hover:border-lavender rounded-full group-hover:bg-lavender group-hover:text-black transition-all duration-500 relative">
+                        <svg class="w-4 h-4 absolute transform transition-transform duration-500 group-hover:translate-y-[2px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </span>
+                    Enter Profile
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 md:py-32 flex flex-col justify-center min-h-[70vh] border-t border-neutral-900 content-container px-5 sm:px-8 lg:px-[6vw]">
+            <p class="text-[10px] md:text-xs uppercase tracking-[0.4em] text-lavender mb-12">01 / ABOUT ME</p>
+            
+            <div class="max-w-5xl space-y-8 md:space-y-12">
+                <div class="reveal-element">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight leading-snug md:leading-snug text-neutral-300">
+                        With a proven track record in enterprise software engineering, I specialize in architecting <span class="text-white font-medium hover:text-lavender transition-colors duration-500">highly scalable microservices</span> and robust cloud infrastructures.
+                    </h2>
+                </div>
+                
+                <div class="reveal-element delay-100">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight leading-snug md:leading-snug text-neutral-300">
+                        My expertise centers around Java and <span class="text-white font-medium hover:text-lavender transition-colors duration-500">Spring Boot</span>, alongside modern DevOps practices and cloud deployments leveraging Azure, GCP, Kafka, and Kubernetes.
+                    </h2>
+                </div>
+
+                <div class="reveal-element delay-200">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-light tracking-tight leading-snug md:leading-snug text-neutral-300">
+                        I drive core business logic, ranging from <span class="text-white font-medium border-b border-lavender/30 hover:border-lavender hover:text-lavender transition-all duration-500 pb-1">secure RESTful integrations</span> to complete contract lifecycle infrastructures.
+                    </h2>
+                </div>
+            </div>
+
+            <div class="mt-20 md:mt-32 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 pt-12 border-t border-neutral-900/50 reveal-element delay-300">
+                <div class="col-span-1">
+                    <h3 class="text-[10px] md:text-xs uppercase tracking-[0.3em] md:tracking-[0.4em] text-neutral-500">Chronology & Stats</h3>
+                </div>
+                <div class="col-span-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-6 lg:gap-8">
+                    <div class="space-y-3 md:space-y-4 border-l border-neutral-800/50 hover:border-lavender/50 transition-colors duration-500 pl-5 md:pl-6 py-2 group">
+                        <div class="text-lavender-dark group-hover:text-lavender transition-colors duration-500 text-[10px] md:text-xs tracking-widest font-mono">2018 - 2022</div>
+                        <div class="text-lg md:text-xl font-bold tracking-tight leading-tight uppercase group-hover:text-white transition-colors duration-500">Aditya University</div>
+                        <div class="text-xs md:text-sm text-neutral-400 font-light">BE/B.Tech/BS in Information Technology</div>
+                    </div>
+                    <div class="space-y-3 md:space-y-4 border-l border-neutral-800/50 hover:border-lavender/50 transition-colors duration-500 pl-5 md:pl-6 py-2 group">
+                        <div class="text-lavender-dark group-hover:text-lavender transition-colors duration-500 text-[10px] md:text-xs tracking-widest font-mono">ACADEMICS</div>
+                        <div class="text-lg md:text-xl font-bold tracking-tight leading-tight group-hover:text-white transition-colors duration-500">CGPA: 8.8</div>
+                        <div class="text-xs md:text-sm text-neutral-400 font-light">Focused on systems architecture, databases, and core software engineering.</div>
+                    </div>
+                    <div class="space-y-3 md:space-y-4 border-l border-neutral-800/50 hover:border-lavender/50 transition-colors duration-500 pl-5 md:pl-6 py-2 group">
+                        <div class="text-lavender-dark group-hover:text-lavender transition-colors duration-500 text-[10px] md:text-xs tracking-widest font-mono">CAREER</div>
+                        <div class="text-lg md:text-xl font-bold tracking-tight leading-tight uppercase group-hover:text-white transition-colors duration-500">3+ Years Exp.</div>
+                        <div class="text-xs md:text-sm text-neutral-400 font-light">Building highly scalable enterprise applications and resilient microservices.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 md:py-32 border-t border-neutral-900 content-container px-5 sm:px-8 lg:px-[6vw]">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-16 gap-6 reveal-element">
+                <div class="w-full">
+                    <p class="text-[10px] md:text-xs uppercase tracking-[0.4em] text-lavender mb-4">02 / PROFESSIONAL WORK</p>
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-normal leading-none uppercase text-white">Career<br class="md:hidden"> Milestones</h2>
+                </div>
+                <p class="text-[10px] text-neutral-500 uppercase tracking-widest font-mono shrink-0 hidden md:block">[ CLICK TO INSPECT ROLES ]</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
+                
+                <div class="project-card group border border-neutral-800 hover:border-lavender/50 bg-neutral-950/60 p-8 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[320px] transition-all duration-700 hover-grow cursor-pointer reveal-element rounded-lg backdrop-blur-md" data-project="att">
+                    <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+                        <span class="text-[10px] font-mono text-lavender-dark">[ SEP 2024 - PRESENT ]</span>
+                        <span class="text-[10px] bg-white group-hover:bg-lavender transition-colors duration-500 text-black font-bold px-3 py-1.5 tracking-widest uppercase rounded-sm">AT&T</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3 text-neutral-200 group-hover:text-white transition-colors duration-500">Software Engineer</h3>
+                        <p class="text-neutral-400 text-sm md:text-base font-light leading-relaxed mb-6">Contract Microservices & Enterprise Infrastructure System architecture and enhancement.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[9px] font-mono border border-neutral-800 px-3 py-1 text-neutral-400 rounded-sm">Spring Boot</span>
+                            <span class="text-[9px] font-mono border border-neutral-800 px-3 py-1 text-neutral-400 rounded-sm">Microservices</span>
+                            <span class="text-[9px] font-mono border border-neutral-800 px-3 py-1 text-neutral-400 rounded-sm">Oracle SQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card group border border-neutral-800 hover:border-lavender/50 bg-neutral-950/60 p-8 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[320px] transition-all duration-700 hover-grow cursor-pointer reveal-element delay-100 rounded-lg backdrop-blur-md" data-project="maersk">
+                    <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+                        <span class="text-[10px] font-mono text-lavender-dark">[ AUG 2022 - JUN 2024 ]</span>
+                        <span class="text-[10px] bg-white group-hover:bg-lavender transition-colors duration-500 text-black font-bold px-3 py-1.5 tracking-widest uppercase rounded-sm">Maersk</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3 text-neutral-200 group-hover:text-white transition-colors duration-500">Associate Software Engineer</h3>
+                        <p class="text-neutral-400 text-sm md:text-base font-light leading-relaxed mb-6">Development of massive-scale Order Handling Platform & Event Management Platform.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[9px] font-mono border border-neutral-800 px-3 py-1 text-neutral-400 rounded-sm">Java</span>
+                            <span class="text-[9px] font-mono border border-neutral-800 px-3 py-1 text-neutral-400 rounded-sm">Go</span>
+                            <span class="text-[9px] font-mono border border-neutral-800 px-3 py-1 text-neutral-400 rounded-sm">Kafka</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 md:py-32 border-t border-neutral-900 content-container px-5 sm:px-8 lg:px-[6vw]">
+            <p class="text-[10px] md:text-xs uppercase tracking-[0.4em] text-lavender mb-12">03 / SKILLS MATRIX</p>
+            
+            <div class="flex flex-col lg:flex-row gap-12 md:gap-16 items-start w-full">
+                <div class="w-full lg:w-[35%] space-y-4 shrink-0 reveal-element">
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight leading-none uppercase">Technical<br>Arsenal</h2>
+                    <p class="text-neutral-400 text-sm font-light leading-relaxed mt-4 max-w-sm">Specialized stack layers optimizing performance, scalability, and robust deployment pipelines.</p>
+                </div>
+                
+                <div class="w-full lg:w-[65%] space-y-10">
+                    
+                    <div class="border-b border-neutral-900/80 pb-8 reveal-element">
+                        <h3 class="text-[10px] uppercase tracking-[0.3em] text-lavender-dark mb-4 font-mono">[ 01. LANGUAGES ]</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Java</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Go</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Python</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">JavaScript</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">HTML & CSS</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="border-b border-neutral-900/80 pb-8 reveal-element delay-100">
+                        <h3 class="text-[10px] uppercase tracking-[0.3em] text-lavender-dark mb-4 font-mono">[ 02. FRAMEWORKS & DESIGN ]</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Spring Boot</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Spring Data JPA</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Hibernate</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">React</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Node.js</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Microservices</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">REST APIs</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">JUnit</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Mockito</span>
+                        </div>
+                    </div>
+
+                    <div class="border-b border-neutral-900/80 pb-8 reveal-element delay-200">
+                        <h3 class="text-[10px] uppercase tracking-[0.3em] text-lavender-dark mb-4 font-mono">[ 03. CLOUD & DATABASES ]</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Azure</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">GCP</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Oracle SQL</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">PostgreSQL</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">MongoDB</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="pb-4 reveal-element delay-300">
+                        <h3 class="text-[10px] uppercase tracking-[0.3em] text-lavender-dark mb-4 font-mono">[ 04. DEVOPS & TOOLS ]</h3>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Kafka</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Kubernetes</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Splunk</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Kibana</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Grafana</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Prometheus</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Git & GitHub Actions</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Jenkins</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Maven</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Swagger</span>
+                            <span class="skill-tag border border-neutral-800 px-4 py-2 text-xs uppercase tracking-wider bg-neutral-950 transition-all duration-300 hover:border-lavender hover:bg-lavender hover:text-black rounded-sm cursor-default">Jira & Confluence</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Credentials Section -->
+        <section id="credentials" class="py-20 md:py-32 border-t border-neutral-900 content-container px-5 sm:px-8 lg:px-[6vw]">
+            <p class="text-[10px] md:text-xs uppercase tracking-[0.4em] text-lavender mb-12">04 / CREDENTIAL MATRIX</p>
+            
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-12 md:gap-16 items-start w-full">
+                
+                <div class="xl:col-span-4 space-y-4 reveal-element">
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight leading-[1.05] uppercase">Professional<br>Certifications<br>& Awards</h2>
+                    <p class="text-neutral-400 text-sm font-light leading-relaxed mt-4 max-w-sm">Verified validations of cloud infrastructure expertise and industry impact.</p>
+                </div>
+                
+                <div class="xl:col-span-8 w-full grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                    <div class="border border-neutral-800 bg-neutral-950/70 backdrop-blur-md p-8 flex flex-col justify-between rounded-lg hover:border-lavender/50 transition-all duration-500 min-h-[260px] reveal-element hover-grow">
+                        <div class="space-y-4">
+                            <span class="text-[9px] bg-white text-black font-bold px-3 py-1.5 tracking-widest uppercase rounded-sm inline-block">MICROSOFT AZURE</span>
+                            <h3 class="text-xl font-bold tracking-tight text-white mt-2">Azure Cloud Certifications</h3>
+                            <ul class="text-sm text-neutral-400 font-light leading-relaxed list-disc list-inside space-y-2 mt-3 marker:text-lavender-dark">
+                                <li>Azure Fundamentals [AZ-900]</li>
+                                <li>Azure Developer Associate [AZ-204]</li>
+                            </ul>
+                        </div>
+                        <div class="text-[9px] font-mono text-lavender-dark mt-6 pt-4 border-t border-neutral-900 flex justify-between uppercase">
+                            <span>Microsoft</span><span>Verified</span>
+                        </div>
+                    </div>
+
+                    <div class="border border-neutral-800 bg-neutral-950/70 backdrop-blur-md p-8 flex flex-col justify-between rounded-lg hover:border-lavender/50 transition-all duration-500 min-h-[260px] reveal-element delay-100 hover-grow">
+                        <div class="space-y-4">
+                            <span class="text-[9px] bg-white text-black font-bold px-3 py-1.5 tracking-widest uppercase rounded-sm inline-block">DEVELOPMENT</span>
+                            <h3 class="text-xl font-bold tracking-tight text-white mt-2">Language & Platform</h3>
+                            <ul class="text-sm text-neutral-400 font-light leading-relaxed list-disc list-inside space-y-2 mt-3 marker:text-lavender-dark">
+                                <li>Certified in Python (MTA)</li>
+                                <li>Certified in JavaScript (MTA)</li>
+                                <li>Certified Icertis Practitioner</li>
+                            </ul>
+                        </div>
+                        <div class="text-[9px] font-mono text-lavender-dark mt-6 pt-4 border-t border-neutral-900 flex justify-between uppercase">
+                            <span>Multiple Orgs</span><span>Verified</span>
+                        </div>
+                    </div>
+
+                    <div class="border border-neutral-800 bg-neutral-950/70 backdrop-blur-md p-8 flex flex-col justify-center rounded-lg hover:border-lavender/50 transition-all duration-500 md:col-span-2 reveal-element delay-200 hover-grow">
+                        <span class="text-[9px] bg-white text-black font-bold px-3 py-1.5 tracking-widest uppercase rounded-sm inline-block self-start mb-4">RECOGNITION</span>
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Spot Award at A.P. Moller – Maersk</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed md:max-w-md">Delivered timely, high-quality feature enhancements impacting operational efficiency within the core organization.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-32 border-t border-neutral-900 content-container px-5 sm:px-8 lg:px-[6vw]">
+            <p class="text-[10px] md:text-xs uppercase tracking-[0.4em] text-lavender mb-12">05 / CONTACT PIPELINE</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16">
+                <div class="lg:col-span-5 space-y-6 reveal-element">
+                    <h2 class="text-4xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight leading-[1.05] text-white uppercase">Let's build something worth remembering.</h2>
+                    <p class="text-neutral-400 text-sm sm:text-base font-light leading-relaxed">I am continually seeking software engineering, backend engineering, and systems-focused developer roles where performant architecture matters.</p>
+                </div>
+
+                <div class="lg:col-span-7 flex flex-col justify-center space-y-2 reveal-element delay-100">
+                    <button onclick="copyToClipboard('saisindhuchunduri@gmail.com')" class="group flex justify-between items-center border-b border-neutral-800/80 py-6 hover:border-lavender transition-all duration-500 hover-grow magnetic-target text-left w-full cursor-pointer">
+                        <div class="w-[85%] pr-4">
+                            <span class="text-[10px] uppercase tracking-widest text-lavender-dark font-mono group-hover:text-lavender transition-colors duration-500">[ EMAIL INBOX ]</span>
+                            <p class="text-base sm:text-xl md:text-2xl font-semibold mt-2 break-all group-hover:text-white transition-colors duration-500">saisindhuchunduri@gmail.com</p>
+                        </div>
+                        <span class="text-xs sm:text-sm opacity-40 group-hover:opacity-100 group-hover:text-lavender transition-all duration-500 transform group-hover:translate-x-2 shrink-0 uppercase tracking-widest font-bold">Copy</span>
+                    </button>
+
+                    <button onclick="copyToClipboard('+918790482099')" class="group flex justify-between items-center border-b border-neutral-800/80 py-6 hover:border-lavender transition-all duration-500 hover-grow magnetic-target text-left w-full cursor-pointer">
+                        <div class="w-[85%]">
+                            <span class="text-[10px] uppercase tracking-widest text-lavender-dark font-mono group-hover:text-lavender transition-colors duration-500">[ PHONE NUMBER ]</span>
+                            <p class="text-lg sm:text-xl md:text-2xl font-semibold mt-2 group-hover:text-white transition-colors duration-500">+91 87904 82099</p>
+                        </div>
+                        <span class="text-xs sm:text-sm opacity-40 group-hover:opacity-100 group-hover:text-lavender transition-all duration-500 transform group-hover:translate-x-2 shrink-0 uppercase tracking-widest font-bold">Copy</span>
+                    </button>
+
+                    <a href="https://www.linkedin.com/in/sai-sindhu-chunduri-7b0023210/" target="_blank" class="group flex justify-between items-center border-b border-neutral-800/80 py-6 hover:border-lavender transition-all duration-500 hover-grow magnetic-target cursor-pointer">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-lavender-dark font-mono group-hover:text-lavender transition-colors duration-500">[ DIRECTORY ]</span>
+                            <p class="text-lg sm:text-xl md:text-2xl font-semibold mt-2 group-hover:text-white transition-colors duration-500">LinkedIn Profile</p>
+                        </div>
+                        <span class="text-sm sm:text-lg opacity-40 group-hover:opacity-100 group-hover:text-lavender transition-all duration-500 transform group-hover:translate-x-2 shrink-0">↗</span>
+                    </a>
+
+                    <a href="https://scaler.com/academy/profile/98f4c6861ad9" target="_blank" class="group flex justify-between items-center border-b border-neutral-800/80 py-6 hover:border-lavender transition-all duration-500 hover-grow magnetic-target cursor-pointer">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-lavender-dark font-mono group-hover:text-lavender transition-colors duration-500">[ PORTAL ]</span>
+                            <p class="text-lg sm:text-xl md:text-2xl font-semibold mt-2 group-hover:text-white transition-colors duration-500">Scaler Academy</p>
+                        </div>
+                        <span class="text-sm sm:text-lg opacity-40 group-hover:opacity-100 group-hover:text-lavender transition-all duration-500 transform group-hover:translate-x-2 shrink-0">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Postcard Section -->
+        <section class="py-24 border-t border-neutral-900 flex flex-col justify-center items-center content-container px-5 sm:px-8 reveal-element overflow-visible">
+            <p class="text-[10px] uppercase tracking-[0.4em] text-lavender mb-12 self-start w-full max-w-3xl mx-auto">06 / A PERSONAL NOTE</p>
+
+            <div class="perspective-container w-full max-w-3xl mx-auto cursor-pointer group" onclick="flipPostcard()">
+                <div id="postcard-inner" class="relative w-full aspect-[4/3] md:aspect-[16/9] transform-style-3d transition-transform duration-1000 ease-[cubic-bezier(0.2,0.8,0.2,1)] will-change-transform rounded-lg min-h-[400px]">
+                    
+                    <!-- Front -->
+                    <div class="absolute inset-0 w-full h-full backface-hidden bg-[#faf8fc] text-[#1c1c1c] p-6 sm:p-10 border border-lavender-light flex flex-col justify-between rounded-lg shadow-2xl">
+                        <div class="flex justify-between items-start shrink-0">
+                            <span class="font-cursive text-2xl sm:text-3xl md:text-4xl opacity-90 transform -rotate-2">To whom it may concern,</span>
+                            <div class="w-12 h-16 sm:w-14 sm:h-18 border border-dashed border-lavender-dark/60 p-1.5 flex flex-col justify-between items-center text-center opacity-80 shrink-0 ml-4 bg-lavender/10 mt-1">
+                                <span class="text-[5px] sm:text-[6px] tracking-widest uppercase font-semibold text-lavender-dark font-body">POSTAGE</span>
+                                <span class="text-[6px] sm:text-[7px] font-bold text-neutral-800 font-mono leading-none">Engineering<br>Logic</span>
+                            </div>
+                        </div>
+
+                        <div class="my-auto relative py-4">
+                            <p class="font-cursive text-xl sm:text-2xl md:text-3xl leading-relaxed sm:leading-relaxed text-[#1c1c1c] transform -rotate-1 max-w-[95%]">
+                                Hello,<br><br>
+                                Thank you for reviewing my portfolio. I specialize in designing highly scalable microservices, secure data pipelines, and resilient enterprise architectures. I look forward to the opportunity to bring my engineering expertise to your team.
+                            </p>
+                        </div>
+
+                        <div class="flex justify-between items-end border-t border-lavender-dark/20 pt-4 shrink-0">
+                            <p class="font-cursive text-2xl sm:text-3xl font-bold transform -rotate-2">— Sai Sindhu Chunduri</p>
+                            <div class="text-[8px] md:text-[9px] font-mono uppercase text-lavender-dark tracking-widest text-right leading-tight mb-1 hidden sm:block">
+                                <span>SOFTWARE ENGINEER</span><br>
+                                <span>ENTERPRISE SYSTEMS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-[#1c1c1c] text-white p-8 sm:p-12 border border-neutral-800 flex flex-col justify-center items-center text-center rounded-lg shadow-2xl">
+                        <div class="space-y-6 flex flex-col items-center">
+                            <svg class="w-12 h-12 text-lavender animate-spin-slow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/></svg>
+                            <h3 class="font-cursive text-4xl sm:text-6xl font-bold text-white">Thank you.</h3>
+                            <p class="font-cursive text-xl sm:text-3xl text-neutral-400 max-w-sm px-4">Looking forward to engineering scalable solutions together.</p>
+                            <span class="text-[9px] font-mono tracking-widest uppercase text-lavender-dark block mt-10 opacity-70">[ CLICK TO REVERSE ]</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <p class="text-[9px] uppercase tracking-[0.3em] text-neutral-600 mt-10">[ CLICK ON THE PAPER TO REVERSE ]</p>
+        </section>
+
+    </main>
+
+    <footer class="py-10 border-t border-neutral-900 relative z-20 text-center text-[9px] text-neutral-600 tracking-[0.4em] uppercase px-4 bg-black/80 backdrop-blur-md w-full">
+        © 2026 SAI SINDHU CHUNDURI. ALL BLUEPRINTS LICENSED.
+    </footer>
+    
+    <!-- Audio Source securely removed from DOM. Loaded via JS Blob. -->
+    <audio id="ambient-audio" loop preload="none"></audio>
+
+    <button id="sound-toggle" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[100] flex items-center gap-3 text-lavender group hover-grow magnetic-target cursor-pointer p-2 -m-2 box-content bg-black/50 backdrop-blur-md border border-neutral-800 rounded-full px-4 py-2 hover:border-lavender transition-all duration-500">
+        <span class="text-[10px] md:text-[11px] font-body tracking-[0.3em] uppercase hidden sm:inline-block">Sound: <span id="sound-state" class="font-bold">OFF</span></span>
+        <div class="flex items-end gap-[3px] h-4 w-6 justify-center">
+            <div class="eq-bar w-[2px] bg-lavender h-1 rounded-t-sm"></div>
+            <div class="eq-bar w-[2px] bg-lavender h-2 rounded-t-sm"></div>
+            <div class="eq-bar w-[2px] bg-lavender h-1 rounded-t-sm"></div>
+            <div class="eq-bar w-[2px] bg-lavender h-[6px] rounded-t-sm"></div>
+            <div class="eq-bar w-[2px] bg-lavender h-[2px] rounded-t-sm"></div>
+        </div>
+    </button>
+
+    <!-- Modals -->
+    <div id="project-modal-overlay" class="fixed inset-0 bg-neutral-950/95 z-[999] pointer-events-none opacity-0 transition-opacity duration-700 ease-out backdrop-blur-xl flex justify-center items-center p-4 sm:p-6 w-full h-full">
+        <div id="project-modal-container" class="border border-neutral-800 bg-black max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-10 pt-16 text-white relative transition-all duration-700 ease-out transform translate-y-[40px] opacity-0 rounded-lg shadow-2xl">
+            <button onclick="closeProjectModal()" class="absolute top-4 right-4 md:top-6 md:right-6 p-2 text-neutral-400 hover:text-lavender transition-colors tracking-widest text-xs uppercase hover-grow magnetic-target cursor-pointer bg-neutral-900 md:bg-transparent rounded-full md:rounded-none flex items-center gap-2">
+                <span class="md:hidden font-bold leading-none w-5 h-5 flex items-center justify-center">✕</span>
+                <span class="hidden md:inline font-mono tracking-widest text-[10px]">[ CLOSE ✕ ]</span>
+            </button>
+            <div id="modal-content" class="space-y-6 md:space-y-8"></div>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            activeSection: 'home',
+            targetMouse: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+            cursor: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+            glow: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+            mobileMenuOpen: false
+        };
+
+        const projectDatabase = {
+            'att': {
+                title: 'Software Engineer',
+                badge: 'AT&T | SEP 2024 - PRESENT',
+                technologies: ['Spring Boot', 'REST APIs', 'Spring Data JPA', 'Oracle SQL', 'CI/CD', 'Splunk'],
+                description: 'Engineering Contract Microservices and Enterprise Infrastructure Systems.',
+                customHTML: `
+                    <div class="space-y-10">
+                        <div>
+                            <h4 class="text-xs md:text-sm text-lavender font-bold tracking-widest uppercase mb-5 font-mono border-b border-neutral-800 pb-3">[ Contract Microservices ]</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Worked on <span class="text-white font-medium">microservices spring boot</span> for contract generation, and end-to-end contract lifecycle management, following <span class="text-white font-medium">RESTful and domain-driven design</span> principles, and also actively followed Agile methodologies.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Designed and built Template & Clause Management services with <span class="text-white font-medium">versioning and governance</span>, improving template <span class="text-white font-medium">reusability by 40%</span> and reducing legal inconsistencies across contracts.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Built a Contract Generation Engine to <span class="text-white font-medium">dynamically assemble contracts</span> by merging templates, clauses, and customer inputs while ensuring consistency and compliance.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Integrated external enterprise systems including <span class="text-white font-medium">AT&T Salesforce</span> (order intake), <span class="text-white font-medium">Pricing APIs</span>, and <span class="text-white font-medium">eSign platforms</span> using secure REST integrations and asynchronous workflows.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Optimized data access using <span class="text-white font-medium">Spring Data JPA & Hibernate</span> (query tuning, indexing, transaction management), improving contract retrieval <span class="text-white font-medium">performance by 30%</span>.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Developed and executed unit test cases using <span class="text-white font-medium">JUnit and Mockito</span> to ensure code quality and improve test coverage for microservices.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Utilized <span class="text-white font-medium">Splunk and Kibana</span> for log monitoring, troubleshooting, root cause analysis, performance tuning, and triaging complex production issues independently.</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-2">
+                            <h4 class="text-xs md:text-sm text-lavender font-bold tracking-widest uppercase mb-5 font-mono border-b border-neutral-800 pb-3">[ Enterprise Infrastructure System ]</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Made enhancements in the EIS source code for better <span class="text-white font-medium">SonarQube results</span> and fixed few vulnerabilities in the EIS code.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Worked on <span class="text-white font-medium">Oracle SQL</span> by writing complex procedures and packages to meet the business requirements.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Contributed to CI/CD pipeline automation using <span class="text-white font-medium">Maven, Git, Jenkins, and GitHub Actions</span> for build, deployment, and release management.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Assisted in troubleshooting complex production and performance issues through <span class="text-white font-medium">log analysis, debugging</span>, and root cause identification.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Gained foundational knowledge of <span class="text-white font-medium">Generative AI concepts</span>, including LLMs, prompt engineering.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            'maersk': {
+                title: 'Associate Software Engineer',
+                badge: 'MAERSK | AUG 2022 - JUN 2024',
+                technologies: ['Java', 'Go', 'Kafka', 'Spring Framework', 'Temporal', 'REST APIs'],
+                description: 'Developing the Order Handling Platform and Event Management Platform.',
+                customHTML: `
+                    <div class="space-y-10">
+                        <div>
+                            <h4 class="text-xs md:text-sm text-lavender font-bold tracking-widest uppercase mb-5 font-mono border-b border-neutral-800 pb-3">[ Order Handling Platform ]</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Developed Self-Service Instant Booking feature, <span class="text-white font-medium">improving booking accuracy by 50%</span> and operational efficiency.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Engineered cargo-weight restrictions feature, utilizing API data for <span class="text-white font-medium">real-time capacity determination</span>, enhancing booking accuracy, enhanced <span class="text-white font-medium">Java reactive programming</span>, boosting application responsiveness and user experience.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Implemented Restful APIs, <span class="text-white font-medium">increasing data exchange efficiency by 20%</span> and enabling seamless third-party integrations and designed multiple micro services and supporting SDKs with spring framework ranging from order capture service.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Integrated <span class="text-white font-medium">Temporal framework</span> for orchestrating Order Capture workflows, rules engines, notifications, and event publishing.</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-2">
+                            <h4 class="text-xs md:text-sm text-lavender font-bold tracking-widest uppercase mb-5 font-mono border-b border-neutral-800 pb-3">[ Event Management Platform ]</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Implemented stand-alone self-service for tenants to browse real-time data in Kafka. And also did Self-service capabilities to perform CRUD operations, implemented as <span class="text-white font-medium">micro-services in Go</span>.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Identified requirements and provisioned <span class="text-white font-medium">Kafka core artifacts</span>, ensuring seamless functionality of the event streaming platform.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Integrated <span class="text-white font-medium">Grafana alerts</span> via API, <span class="text-white font-medium">reducing alert response time by 75%</span>, streamlining and enhancing the monitoring process.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Led the development of an Event Insights solution, <span class="text-white font-medium">increasing tenant engagement by 50%</span> with event views and key metrics.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Utilized tools such as <span class="text-white font-medium">Swagger</span> to document internal APIs comprehensively to <span class="text-white font-medium">improve developer productivity by 15%</span>.</span></li>
+                                <li class="flex items-start gap-4"><span class="text-lavender-dark mt-1 shrink-0 text-xs">✦</span> <span class="text-neutral-300 text-sm font-light leading-relaxed">Engaged in Agile methodologies, leveraging <span class="text-white font-medium">Jira and Confluence</span> for project management.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCursor();
+            initHeaderScroll();
+            initAnimations();
+            initFluidSimulation();
+            initAnchorScrolling();
+            initAudioEngine();
+            
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('click', () => openProjectModal(card.dataset.project));
+            });
+
+            document.getElementById('mobile-menu-trigger').addEventListener('click', toggleMobileMenu);
+            // Removed the redundant .mobile-nav-link click listener that was causing the menu to double-toggle and stay open.
+        });
+
+        // ----------------------------------------------------
+        // PREMIUM STAR CURSOR ENGINE
+        // ----------------------------------------------------
+        function initCursor() {
+            const isTouchDevice = () => ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            if (isTouchDevice()) return;
+
+            const cursorStar = document.getElementById('cursor-star');
+            const cursorGlow = document.getElementById('cursor-glow');
+            let isHovering = false;
+            let starRotation = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                state.targetMouse.x = e.clientX;
+                state.targetMouse.y = e.clientY;
+            }, { passive: true });
+
+            function updateCursor() {
+                // Smooth interpolation
+                state.cursor.x += (state.targetMouse.x - state.cursor.x) * 0.3;
+                state.cursor.y += (state.targetMouse.y - state.cursor.y) * 0.3;
+                state.glow.x += (state.targetMouse.x - state.glow.x) * 0.15;
+                state.glow.y += (state.targetMouse.y - state.glow.y) * 0.15;
+
+                // Constant ambient rotation + hover acceleration
+                starRotation += isHovering ? 3 : 0.5;
+
+                cursorStar.style.transform = `translate3d(${state.cursor.x}px, ${state.cursor.y}px, 0) translate(-50%, -50%) rotate(${starRotation}deg)`;
+                cursorGlow.style.transform = `translate3d(${state.glow.x}px, ${state.glow.y}px, 0) translate(-50%, -50%)`;
+
+                requestAnimationFrame(updateCursor);
+            }
+            updateCursor();
+
+            const interactiveElements = document.querySelectorAll('.hover-grow, a, button, .project-card, .skill-tag, .perspective-container, .cursor-pointer');
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    isHovering = true;
+                    cursorStar.style.width = '32px';
+                    cursorStar.style.height = '32px';
+                    cursorGlow.style.width = '64px';
+                    cursorGlow.style.height = '64px';
+                    cursorGlow.style.backgroundColor = 'rgba(207, 169, 230, 0.2)';
+                    cursorGlow.style.borderColor = 'rgba(207, 169, 230, 0.8)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    isHovering = false;
+                    cursorStar.style.width = '20px';
+                    cursorStar.style.height = '20px';
+                    cursorGlow.style.width = '40px';
+                    cursorGlow.style.height = '40px';
+                    cursorGlow.style.backgroundColor = 'transparent';
+                    cursorGlow.style.borderColor = 'rgba(207, 169, 230, 0.3)';
+                });
+            });
+
+            window.addEventListener('mousedown', () => {
+                cursorStar.style.transform += ' scale(0.8)';
+                cursorGlow.style.width = '30px';
+                cursorGlow.style.height = '30px';
+            });
+            window.addEventListener('mouseup', () => {
+                cursorGlow.style.width = isHovering ? '64px' : '40px';
+                cursorGlow.style.height = isHovering ? '64px' : '40px';
+            });
+        }
+
+        function initHeaderScroll() {
+            const navbar = document.getElementById('navbar');
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const currentScrollY = window.scrollY;
+                        
+                        if (currentScrollY > 80) {
+                            navbar.classList.add('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-lavender/20');
+                            navbar.classList.remove('py-2', 'md:py-5');
+                            navbar.classList.add('py-2', 'md:py-3');
+                        } else {
+                            navbar.classList.remove('bg-black/90', 'backdrop-blur-md', 'border-b', 'border-lavender/20', 'py-2', 'md:py-3');
+                            navbar.classList.add('py-2', 'md:py-5');
+                        }
+
+                        // Navigation active state logic
+                        const sections = document.querySelectorAll('section');
+                        let activeId = 'home';
+                        sections.forEach(sec => {
+                            if (currentScrollY >= (sec.offsetTop - 300)) activeId = sec.getAttribute('id');
+                        });
+
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active', 'text-white');
+                            link.classList.add('text-neutral-400');
+                            if (link.getAttribute('href') === `#${activeId}`) {
+                                link.classList.add('active', 'text-white');
+                                link.classList.remove('text-neutral-400');
+                            }
+                        });
+                        
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        }
+
+        function initAnimations() {
+            setTimeout(() => {
+                document.querySelectorAll('.hero-reveal').forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.remove('opacity-0', 'translate-y-full');
+                        el.style.transform = 'translate3d(0, 0, 0)';
+                        el.style.opacity = '1';
+                    }, index * 150); 
+                });
+            }, 100);
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+            document.querySelectorAll('.reveal-element').forEach(el => revealObserver.observe(el));
+        }
+
+        function initFluidSimulation() {
+            const canvas = document.getElementById('fluid-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: false });
+            
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            camera.position.z = 1;
+
+            const vertexShader = `
+                varying vec2 vUv;
+                void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
+            `;
+
+            const fragmentShader = `
+                uniform vec2 u_resolution;
+                uniform vec2 u_mouse;
+                uniform float u_time;
+                varying vec2 vUv;
+
+                vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+                float snoise(vec2 v){
+                    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                    vec2 i  = floor(v + dot(v, C.yy));
+                    vec2 x0 = v -   i + dot(i, C.xx);
+                    vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz;
+                    x12.xy -= i1;
+                    i = mod(i, 289.0);
+                    vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                    m = m*m; m = m*m;
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5;
+                    vec3 a0 = x - floor(x + 0.5);
+                    vec3 g; g.x = a0.x * x0.x + h.x * x0.y; g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    st.x *= u_resolution.x / u_resolution.y;
+
+                    vec2 m_normalized = u_mouse / u_resolution.xy;
+                    m_normalized.x *= u_resolution.x / u_resolution.y;
+
+                    float dist = distance(st, m_normalized);
+
+                    vec2 q = vec2(0.0);
+                    q.x = snoise(st + u_time * 0.008);
+                    q.y = snoise(st + vec2(1.5, 3.2) + u_time * 0.01);
+                    vec2 r = vec2(0.0);
+                    r.x = snoise(st + 1.2 * q + vec2(5.2, 1.3) + u_time * 0.007);
+                    r.y = snoise(st + 1.2 * q + vec2(8.1, 9.4) + u_time * 0.005);
+
+                    float flowDistortion = smoothstep(0.5, 0.0, dist) * 0.3;
+                    float val = snoise(st + r * 1.5 + flowDistortion);
+
+                    vec3 baseDark = vec3(0.015, 0.015, 0.02);
+                    vec3 smokeGray = vec3(0.06, 0.05, 0.08);
+                    vec3 lavender = vec3(0.81, 0.66, 0.90) * 0.8; 
+                    vec3 whiteGlow = vec3(1.0, 1.0, 1.0) * 0.1;
+
+                    vec3 col = mix(baseDark, smokeGray, clamp(val * 0.6 + 0.4, 0.0, 1.0));
+                    col = mix(col, lavender, clamp(val * 1.2, 0.0, 1.0) * (flowDistortion + 0.5));
+                    col += whiteGlow * smoothstep(0.6, 1.0, val);
+
+                    float mouseGlow = smoothstep(0.4, 0.0, dist);
+                    col += vec3(0.81, 0.66, 0.90) * mouseGlow * 0.4; 
+                    
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `;
+
+            const uniforms = {
+                u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+                u_mouse: { value: new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2) },
+                u_time: { value: 0 }
+            };
+
+            const material = new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms, depthWrite: false, depthTest: false });
+            const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+            scene.add(mesh);
+
+            let trackedMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+            
+            if (window.innerWidth >= 768) {
+                window.addEventListener('mousemove', (e) => {
+                    trackedMouse.x = e.clientX;
+                    trackedMouse.y = window.innerHeight - e.clientY;
+                }, { passive: true });
+            }
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+                }, 100);
+            });
+
+            const clock = new THREE.Clock();
+            function animateFluid() {
+                if (window.innerWidth >= 768) {
+                    uniforms.u_mouse.value.x += (trackedMouse.x - uniforms.u_mouse.value.x) * 0.04;
+                    uniforms.u_mouse.value.y += (trackedMouse.y - uniforms.u_mouse.value.y) * 0.04;
+                }
+                uniforms.u_time.value = clock.getElapsedTime();
+                renderer.render(scene, camera);
+                requestAnimationFrame(animateFluid);
+            }
+            animateFluid();
+        }
+
+        function initAudioEngine() {
+            const audio = document.getElementById('ambient-audio');
+            const toggleBtn = document.getElementById('sound-toggle');
+            const stateText = document.getElementById('sound-state');
+            const eqBars = document.querySelectorAll('.eq-bar');
+            
+            let isPlaying = false;
+            let audioLoaded = false;
+
+            toggleBtn.addEventListener('click', async () => {
+                if (isPlaying) {
+                    audio.pause();
+                    stateText.textContent = 'OFF';
+                    eqBars.forEach(bar => bar.classList.remove('active'));
+                } else {
+                    if (!audioLoaded) {
+                        try {
+                            // Secure Audio Fetching via Blob to hide source URL
+                            const response = await fetch('The_Room_Unfolding.mp3');
+                            const blob = await response.blob();
+                            audio.src = URL.createObjectURL(blob);
+                            audioLoaded = true;
+                        } catch (error) {
+                            console.error("Secure audio load failed:", error);
+                        }
+                    }
+
+                    audio.play().catch(e => console.log("Gesture required for audio:", e));
+                    stateText.textContent = 'ON';
+                    eqBars.forEach(bar => bar.classList.add('active'));
+                }
+                isPlaying = !isPlaying;
+            });
+        }
+
+        function openProjectModal(projectId) {
+            const data = projectDatabase[projectId];
+            if (!data) return;
+
+            let techsHTML = data.technologies.map(tech => `<span class="text-[10px] sm:text-xs font-mono border border-neutral-800 px-4 py-2 bg-neutral-900/50 text-neutral-300 rounded-sm">${tech}</span>`).join('');
+
+            document.getElementById('modal-content').innerHTML = `
+                <div class="border-b border-neutral-800 pb-6 space-y-4">
+                    <span class="text-[10px] bg-white text-black font-extrabold px-3 py-1.5 tracking-widest uppercase font-mono inline-block rounded-sm">${data.badge}</span>
+                    <h3 class="text-3xl sm:text-4xl font-heading font-extrabold tracking-tight mt-2 text-white">${data.title}</h3>
+                    <p class="text-neutral-400 text-sm md:text-lg font-light leading-relaxed">${data.description}</p>
+                </div>
+                <div class="pt-6">${data.customHTML}</div>
+                <div class="space-y-4 pt-10 border-t border-neutral-800 mt-10">
+                    <h4 class="text-[10px] uppercase tracking-widest text-lavender font-mono">[ INTEGRATED ENGINE TOOLING ]</h4>
+                    <div class="flex flex-wrap gap-2">${techsHTML}</div>
+                </div>
+            `;
+
+            const overlay = document.getElementById('project-modal-overlay');
+            const container = document.getElementById('project-modal-container');
+            
+            overlay.classList.remove('pointer-events-none', 'opacity-0');
+            container.classList.remove('opacity-0', 'translate-y-[40px]');
+            container.classList.add('translate-y-0');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const overlay = document.getElementById('project-modal-overlay');
+            const container = document.getElementById('project-modal-container');
+            
+            container.classList.remove('translate-y-0');
+            container.classList.add('translate-y-[40px]', 'opacity-0');
+            overlay.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                overlay.classList.add('pointer-events-none');
+                document.body.style.overflow = 'auto';
+            }, 600);
+        }
+
+        function flipPostcard() {
+            document.getElementById('postcard-inner').classList.toggle('rotate-y-180');
+        }
+
+        function copyToClipboard(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const alertBox = document.getElementById('custom-alert');
+            alertBox.classList.remove('hidden');
+            
+            requestAnimationFrame(() => {
+                alertBox.classList.remove('opacity-0', 'translate-y-[-20px]');
+                alertBox.classList.add('translate-y-0', 'opacity-100');
+            });
+
+            setTimeout(() => {
+                alertBox.classList.remove('translate-y-0', 'opacity-100');
+                alertBox.classList.add('translate-y-[-20px]', 'opacity-0');
+                setTimeout(() => alertBox.classList.add('hidden'), 700);
+            }, 2500);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const l1 = document.getElementById('mob-line-1');
+            const l2 = document.getElementById('mob-line-2');
+            const navLinks = document.querySelectorAll('.mobile-nav-link');
+            const menuLine = document.getElementById('mobile-menu-line');
+            
+            state.mobileMenuOpen = !state.mobileMenuOpen;
+            if (state.mobileMenuOpen) {
+                menu.classList.remove('pointer-events-none', 'opacity-0');
+                menu.classList.add('opacity-100', 'pointer-events-auto');
+                l1.style.transform = 'translateY(3px) rotate(45deg)';
+                l1.style.width = '100%';
+                l2.style.transform = 'translateY(-3px) rotate(-45deg)';
+                l2.style.width = '100%';
+                document.body.style.overflow = 'hidden';
+
+                if (menuLine) menuLine.style.transform = 'scaleY(1)';
+
+                navLinks.forEach((link, index) => {
+                    setTimeout(() => {
+                        link.style.opacity = '1';
+                        link.style.transform = 'translateY(0)';
+                    }, 200 + (index * 80));
+                });
+            } else {
+                menu.classList.remove('pointer-events-auto', 'opacity-100');
+                menu.classList.add('pointer-events-none', 'opacity-0');
+                l1.style.transform = 'none';
+                l1.style.width = '1.25rem';
+                l2.style.transform = 'none';
+                l2.style.width = '0.75rem';
+                document.body.style.overflow = 'auto';
+
+                if (menuLine) menuLine.style.transform = 'scaleY(0)';
+
+                navLinks.forEach((link) => {
+                    link.style.opacity = '0';
+                    link.style.transform = 'translateY(2rem)';
+                });
+            }
+        }
+
+        function initAnchorScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#' || !href.startsWith('#')) return;
+
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        
+                        const wasMenuOpen = state.mobileMenuOpen;
+                        if (wasMenuOpen) {
+                            toggleMobileMenu();
+                        }
+                        
+                        // Wait for overflow:hidden lock to be released safely
+                        setTimeout(() => {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, wasMenuOpen ? 400 : 0);
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
